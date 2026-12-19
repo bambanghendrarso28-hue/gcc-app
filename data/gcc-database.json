@@ -1,0 +1,607 @@
+{
+  "users": [
+    {
+      "id": "USR-SUPERADMIN-BKK",
+      "email": "bkk.smabah@gmail.com",
+      "username": "bkk.smabah",
+      "fullName": "Super Admin BKK SMAN 1 Subah",
+      "role": "super_admin",
+      "passwordHash": "963d3de1140668291d3e6d5d3dd07937:67c26a4bdce8754a6a0dc2ca5ba30d366f994ef99de321515b5f0ce1dd86ccabb36aafaac9a19dccf094c63c4abbd6a8a72f5d665b447eaf45f1a2a9ca521e2f",
+      "status": "active",
+      "createdAt": "2026-12-19T07:08:08.759Z",
+      "lastLoginAt": "2026-12-19T07:15:13.835Z"
+    }
+  ],
+  "profiles": [],
+  "portfolios": [],
+  "companies": [],
+  "companyContacts": [],
+  "partnerships": [],
+  "placements": [],
+  "companyCompetencyPrograms": [],
+  "companyFavorites": [],
+  "companyMessages": [],
+  "trainings": [],
+  "jobs": [],
+  "applications": [],
+  "interviews": [],
+  "journey": [],
+  "certificates": [],
+  "approvals": [],
+  "reminders": [],
+  "scheduledReports": [],
+  "consultations": [],
+  "faqs": [
+    {
+      "id": "FAQ-001",
+      "category": "Akun & Keamanan",
+      "question": "Apakah data pribadi dan nomor HP saya aman di Ganesha Career Center?",
+      "answer": "Ya. Kata sandi disimpan dalam bentuk hash kriptografis (scrypt). Nomor HP dan email Anda hanya dapat dilihat oleh perusahaan mitra jika Anda mengaktifkan persetujuan berbagi data pribadi pada halaman Profil Karier.",
+      "order": 1
+    },
+    {
+      "id": "FAQ-002",
+      "category": "CV & Portofolio",
+      "question": "Bagaimana cara membuat dan mengunduh CV otomatis dalam format PDF?",
+      "answer": "Lengkapi data Profil Karier (identitas, ringkasan, pendidikan, pengalaman, dan keahlian), lalu buka menu CV Builder. Pilih tampilan yang sesuai dan klik Unduh PDF untuk menyimpan dokumen A4 siap kirim.",
+      "order": 2
+    },
+    {
+      "id": "FAQ-003",
+      "category": "Sertifikat QR",
+      "question": "Bagaimana perusahaan memverifikasi keaslian sertifikat dari GCC?",
+      "answer": "Setiap sertifikat digital dilengkapi nomor unik (GCC-CERT-...) dan QR Code. Pemindaian QR atau pencarian nomor pada halaman Verifikasi Sertifikat Publik akan menampilkan status keaslian tanpa membuka data sensitif peserta.",
+      "order": 3
+    },
+    {
+      "id": "FAQ-004",
+      "category": "Lamaran & Rekrutmen",
+      "question": "Bagaimana alur seleksi dan undangan wawancara kerja?",
+      "answer": "Setelah Anda melamar lowongan, HR perusahaan akan meninjau melalui tahapan Administrasi, Tes Kompetensi, hingga Wawancara. Undangan wawancara muncul otomatis di menu Undangan Wawancara dan Pusat Notifikasi.",
+      "order": 4
+    },
+    {
+      "id": "FAQ-005",
+      "category": "Perusahaan Mitra",
+      "question": "Bagaimana prosedur perusahaan menjadi mitra resmi BKK SMAN 1 Subah?",
+      "answer": "Perusahaan mendaftar melalui menu Portal Perusahaan Mitra dengan memilih peran Perusahaan. Setelah diverifikasi Administrator BKK melalui Approval Center, perusahaan dapat mempublikasikan lowongan dan menjadwalkan seleksi.",
+      "order": 5
+    },
+    {
+      "id": "FAQ-006",
+      "category": "PWA & Mobile",
+      "question": "Bagaimana cara memasang Ganesha Career Center di HP seperti aplikasi?",
+      "answer": "Pada Chrome Android atau Edge, klik tombol Pasang Aplikasi di bilah atas atau menu. Pada iPhone/iPad (Safari), ketuk ikon Bagikan lalu pilih Tambah ke Layar Utama.",
+      "order": 6
+    }
+  ],
+  "notifications": [],
+  "auditLogs": [
+    {
+      "id": "AUD-023840CF",
+      "actorId": "USR-SUPERADMIN-BKK",
+      "actorName": "Super Admin BKK SMAN 1 Subah",
+      "actorRole": "super_admin",
+      "action": "EXPORT_APPLICATIONS",
+      "entityType": "applications",
+      "entityId": "EXPORT",
+      "detail": "Mengekspor 0 data status lamaran pekerjaan.",
+      "timestamp": "2026-12-19T07:15:13.851Z"
+    },
+    {
+      "id": "AUD-392F910A",
+      "actorId": "USR-SUPERADMIN-BKK",
+      "actorName": "Super Admin BKK SMAN 1 Subah",
+      "actorRole": "super_admin",
+      "action": "EXPORT_TRAINING_PARTICIPANTS",
+      "entityType": "trainings",
+      "entityId": "ALL",
+      "detail": "Mengekspor data peserta pelatihan (0 baris dari 0 program).",
+      "timestamp": "2026-12-19T07:15:13.847Z"
+    },
+    {
+      "id": "AUD-A92D2C4C",
+      "actorId": "USR-SUPERADMIN-BKK",
+      "actorName": "Super Admin BKK SMAN 1 Subah",
+      "actorRole": "super_admin",
+      "action": "EXPORT_PARTICIPANTS",
+      "entityType": "profiles",
+      "entityId": "EXPORT",
+      "detail": "Mengekspor 0 data peserta & status dokumen.",
+      "timestamp": "2026-12-19T07:15:13.843Z"
+    },
+    {
+      "id": "AUD-787E28DA",
+      "actorId": "USR-SUPERADMIN-BKK",
+      "actorName": "Super Admin BKK SMAN 1 Subah",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entityType": "auth",
+      "entityId": "USR-SUPERADMIN-BKK",
+      "detail": "Pengguna berhasil masuk.",
+      "timestamp": "2026-12-19T07:15:13.835Z"
+    },
+    {
+      "id": "AUD-4C0B8441",
+      "actorId": "USR-SUPERADMIN-BKK",
+      "actorName": "Super Admin BKK SMAN 1 Subah",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entityType": "auth",
+      "entityId": "USR-SUPERADMIN-BKK",
+      "detail": "Pengguna berhasil masuk.",
+      "timestamp": "2026-12-19T07:08:43.081Z"
+    },
+    {
+      "id": "AUD-AC47ECF1",
+      "actorId": "USR-SUPERADMIN-BKK",
+      "actorName": "Super Admin BKK SMAN 1 Subah",
+      "actorRole": "super_admin",
+      "action": "LOGIN",
+      "entityType": "auth",
+      "entityId": "USR-SUPERADMIN-BKK",
+      "detail": "Pengguna berhasil masuk.",
+      "timestamp": "2026-12-19T07:08:42.978Z"
+    }
+  ],
+  "backups": [],
+  "rolePermissions": {
+    "super_admin": {
+      "dashboard": [
+        "view",
+        "export"
+      ],
+      "career_profile": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "cv_builder": [
+        "view",
+        "export"
+      ],
+      "portfolio": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "recommendations": [
+        "view"
+      ],
+      "trainings": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "jobs": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "export"
+      ],
+      "company_portal": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "export"
+      ],
+      "recruitment": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "export"
+      ],
+      "interviews": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "career_journey": [
+        "view",
+        "create"
+      ],
+      "certificates": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "export"
+      ],
+      "verify_public": [
+        "view"
+      ],
+      "approval_center": [
+        "view",
+        "approve"
+      ],
+      "data_quality": [
+        "view",
+        "edit",
+        "export"
+      ],
+      "duplicate_detection": [
+        "view",
+        "edit",
+        "delete"
+      ],
+      "bulk_data": [
+        "view",
+        "create",
+        "export"
+      ],
+      "reminders": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "scheduled_reports": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "system_health": [
+        "view"
+      ],
+      "backup_restore": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "role_permissions": [
+        "view",
+        "edit"
+      ],
+      "help_faq": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "consultations": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "interview_sim": [
+        "view",
+        "create"
+      ],
+      "competency_analysis": [
+        "view",
+        "export"
+      ],
+      "bkk_evaluation": [
+        "view",
+        "export"
+      ],
+      "audit_logs": [
+        "view",
+        "export"
+      ],
+      "gas_docs": [
+        "view",
+        "export"
+      ]
+    },
+    "admin_bkk": {
+      "dashboard": [
+        "view",
+        "export"
+      ],
+      "career_profile": [
+        "view",
+        "create",
+        "edit",
+        "export"
+      ],
+      "cv_builder": [
+        "view",
+        "export"
+      ],
+      "portfolio": [
+        "view",
+        "edit"
+      ],
+      "recommendations": [
+        "view"
+      ],
+      "trainings": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "export"
+      ],
+      "jobs": [
+        "view",
+        "create",
+        "edit",
+        "delete",
+        "approve",
+        "export"
+      ],
+      "company_portal": [
+        "view",
+        "create",
+        "edit",
+        "approve",
+        "export"
+      ],
+      "recruitment": [
+        "view",
+        "edit",
+        "approve",
+        "export"
+      ],
+      "interviews": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "career_journey": [
+        "view",
+        "create"
+      ],
+      "certificates": [
+        "view",
+        "create",
+        "edit",
+        "approve",
+        "export"
+      ],
+      "verify_public": [
+        "view"
+      ],
+      "approval_center": [
+        "view",
+        "approve"
+      ],
+      "data_quality": [
+        "view",
+        "edit",
+        "export"
+      ],
+      "duplicate_detection": [
+        "view",
+        "edit",
+        "delete"
+      ],
+      "bulk_data": [
+        "view",
+        "create",
+        "export"
+      ],
+      "reminders": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "scheduled_reports": [
+        "view",
+        "create",
+        "edit",
+        "export"
+      ],
+      "system_health": [
+        "view"
+      ],
+      "backup_restore": [
+        "view",
+        "create",
+        "export"
+      ],
+      "role_permissions": [
+        "view"
+      ],
+      "help_faq": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "consultations": [
+        "view",
+        "edit"
+      ],
+      "interview_sim": [
+        "view",
+        "create"
+      ],
+      "competency_analysis": [
+        "view",
+        "export"
+      ],
+      "bkk_evaluation": [
+        "view",
+        "export"
+      ],
+      "audit_logs": [
+        "view",
+        "export"
+      ],
+      "gas_docs": [
+        "view",
+        "export"
+      ]
+    },
+    "konselor": {
+      "dashboard": [
+        "view"
+      ],
+      "career_profile": [
+        "view",
+        "edit"
+      ],
+      "portfolio": [
+        "view"
+      ],
+      "recommendations": [
+        "view"
+      ],
+      "trainings": [
+        "view"
+      ],
+      "jobs": [
+        "view"
+      ],
+      "recruitment": [
+        "view"
+      ],
+      "interviews": [
+        "view"
+      ],
+      "career_journey": [
+        "view",
+        "create"
+      ],
+      "certificates": [
+        "view"
+      ],
+      "verify_public": [
+        "view"
+      ],
+      "reminders": [
+        "view",
+        "create"
+      ],
+      "help_faq": [
+        "view"
+      ],
+      "consultations": [
+        "view",
+        "edit"
+      ],
+      "interview_sim": [
+        "view",
+        "create"
+      ],
+      "competency_analysis": [
+        "view"
+      ],
+      "bkk_evaluation": [
+        "view"
+      ]
+    },
+    "perusahaan": {
+      "dashboard": [
+        "view"
+      ],
+      "company_portal": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "jobs": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "recruitment": [
+        "view",
+        "edit",
+        "approve"
+      ],
+      "interviews": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "portfolio": [
+        "view"
+      ],
+      "certificates": [
+        "view"
+      ],
+      "verify_public": [
+        "view"
+      ],
+      "help_faq": [
+        "view"
+      ],
+      "competency_analysis": [
+        "view"
+      ]
+    },
+    "peserta": {
+      "dashboard": [
+        "view"
+      ],
+      "career_profile": [
+        "view",
+        "create",
+        "edit"
+      ],
+      "cv_builder": [
+        "view",
+        "export"
+      ],
+      "portfolio": [
+        "view",
+        "create",
+        "edit",
+        "delete"
+      ],
+      "recommendations": [
+        "view"
+      ],
+      "trainings": [
+        "view",
+        "create"
+      ],
+      "jobs": [
+        "view"
+      ],
+      "recruitment": [
+        "view",
+        "create"
+      ],
+      "interviews": [
+        "view",
+        "edit"
+      ],
+      "career_journey": [
+        "view"
+      ],
+      "certificates": [
+        "view",
+        "export"
+      ],
+      "verify_public": [
+        "view"
+      ],
+      "help_faq": [
+        "view"
+      ],
+      "consultations": [
+        "view",
+        "create"
+      ],
+      "interview_sim": [
+        "view",
+        "create"
+      ],
+      "competency_analysis": [
+        "view"
+      ]
+    }
+  }
+}

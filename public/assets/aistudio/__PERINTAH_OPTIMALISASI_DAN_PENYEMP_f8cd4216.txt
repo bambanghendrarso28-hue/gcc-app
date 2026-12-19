@@ -1,0 +1,411 @@
+# PERINTAH OPTIMALISASI DAN PENYEMPURNAAN APLIKASI GANESHA CAREER CENTER (GCC)
+
+Anda bertindak sebagai Senior Software Architect, UI/UX Designer, Frontend Engineer, Backend Engineer, Performance Engineer, dan Cybersecurity Engineer.
+
+Saya ingin Anda melakukan PENYEMPURNAAN MENYELURUH terhadap aplikasi GANESHA CAREER CENTER (GCC) milik BKK SMA Negeri 1 Subah.
+
+Aplikasi harus memiliki tampilan profesional, modern, interaktif, ringan, cepat diakses, mudah digunakan oleh pengguna awam, dan nyaman digunakan melalui komputer, tablet, maupun HP.
+
+PENTING:
+Jangan membangun ulang aplikasi dari nol apabila struktur dan kode sebelumnya sudah tersedia. Pertahankan seluruh fungsi, database, relasi, dan fitur yang telah dibuat. Lakukan peningkatan secara terintegrasi tanpa merusak fungsi yang sudah berjalan.
+
+## A. DESAIN UI/UX PROFESIONAL
+
+Terapkan konsep desain modern dengan karakteristik:
+
+1. Warna utama Navy Blue.
+2. Gold sebagai warna aksen.
+3. Putih dan abu-abu muda sebagai warna pendukung.
+4. Tampilan bersih, elegan, modern, dan profesional.
+5. Gunakan tipografi yang mudah dibaca.
+6. Gunakan ikon yang konsisten.
+7. Gunakan sudut kartu yang proporsional.
+8. Gunakan shadow tipis dan tidak berlebihan.
+9. Gunakan animasi transisi yang halus.
+10. Hindari tampilan yang terlalu ramai.
+
+Buat desain dengan standar aplikasi SaaS profesional.
+
+## B. DASHBOARD YANG LEBIH INTERAKTIF
+
+Tingkatkan dashboard admin dan peserta.
+
+Dashboard admin harus memiliki:
+
+- Kartu statistik interaktif.
+- Grafik perkembangan alumni.
+- Grafik keterserapan lulusan.
+- Grafik peserta pelatihan.
+- Grafik status lamaran pekerjaan.
+- Aktivitas terbaru.
+- Notifikasi terbaru.
+- Kalender kegiatan.
+- Ringkasan pekerjaan administrator.
+- Tombol tindakan cepat.
+
+Setiap kartu statistik dapat diklik untuk membuka halaman yang menampilkan data terkait.
+
+Grafik harus menggunakan data aktual dari database.
+
+Sediakan filter berdasarkan:
+- Tahun.
+- Bulan.
+- Status.
+- Kategori.
+- Asal sekolah.
+
+Dashboard peserta harus menampilkan:
+- Ringkasan profil.
+- Status kelengkapan profil.
+- Pelatihan yang diikuti.
+- Lamaran pekerjaan.
+- Status seleksi.
+- Sertifikat.
+- Notifikasi terbaru.
+- Rekomendasi pelatihan dan lowongan yang relevan.
+
+## C. NAVIGASI YANG MUDAH DIGUNAKAN
+
+Buat navigasi yang intuitif.
+
+Untuk admin:
+- Sidebar dapat dibuka dan ditutup.
+- Sidebar otomatis menjadi menu drawer pada HP.
+- Menu memiliki ikon.
+- Menu aktif memiliki indikator visual.
+- Tampilkan breadcrumb.
+- Sediakan pencarian menu.
+- Sediakan tombol kembali.
+- Pertahankan posisi navigasi secara konsisten.
+
+Untuk peserta:
+- Gunakan navigasi sederhana.
+- Menu penting mudah ditemukan.
+- Sediakan navigasi mobile yang nyaman.
+- Gunakan label menu yang mudah dipahami.
+
+## D. INTERAKTIVITAS PADA SEMUA KOMPONEN
+
+Semua komponen harus benar-benar berfungsi.
+
+Tambahkan:
+
+1. Modal untuk tambah dan edit data.
+2. Konfirmasi sebelum menghapus data.
+3. Toast notification setelah tindakan berhasil atau gagal.
+4. Loading indicator ketika memproses data.
+5. Skeleton loading saat mengambil data.
+6. Tooltip pada ikon yang membutuhkan penjelasan.
+7. Dropdown interaktif.
+8. Tab navigasi.
+9. Accordion untuk informasi panjang.
+10. Preview gambar sebelum upload.
+11. Drag and drop upload dokumen jika memungkinkan.
+12. Pencarian langsung.
+13. Filter data.
+14. Pagination.
+15. Sorting kolom tabel.
+16. Export data.
+17. Tombol refresh data.
+18. Empty state ketika belum ada data.
+19. Error state dengan petunjuk penyelesaian.
+20. Konfirmasi ketika meninggalkan formulir yang belum disimpan.
+
+Jangan membuat tombol yang hanya terlihat aktif tetapi tidak memiliki fungsi.
+
+## E. OPTIMALISASI KECEPATAN LOADING
+
+Ini merupakan prioritas utama.
+
+Saya menginginkan aplikasi terasa ringan dan cepat meskipun memiliki banyak modul dan data.
+
+Terapkan strategi berikut:
+
+### Frontend
+
+- Hindari memuat seluruh halaman sekaligus.
+- Gunakan lazy loading untuk modul yang belum dibuka.
+- Gunakan pagination pada tabel.
+- Hindari pemanggilan JavaScript dan CSS yang berulang.
+- Minimalkan penggunaan library eksternal.
+- Optimalkan ukuran gambar.
+- Gunakan WebP jika sesuai.
+- Gunakan lazy loading gambar.
+- Hindari animasi berat.
+- Hindari manipulasi DOM yang berlebihan.
+- Gunakan debounce pada pencarian.
+- Jangan memuat ulang seluruh halaman untuk setiap tindakan.
+- Gunakan pembaruan komponen secara parsial.
+- Gunakan cache pada data yang tidak sering berubah.
+
+### Backend Google Apps Script
+
+- Gunakan pembacaan Spreadsheet secara batch.
+- Hindari pemanggilan getRange() berulang dalam perulangan.
+- Hindari getDataRange() pada setiap permintaan apabila tidak diperlukan.
+- Gunakan CacheService untuk data yang sering diakses.
+- Terapkan pagination pada pengambilan data.
+- Gunakan pencarian berdasarkan ID.
+- Optimalkan proses upload.
+- Hindari pemanggilan Drive API yang tidak diperlukan.
+- Gunakan LockService hanya pada proses yang memang memerlukan penguncian.
+- Gunakan PropertiesService untuk konfigurasi yang tepat.
+- Hindari mengirim seluruh isi database ke frontend.
+- Pisahkan endpoint data berdasarkan kebutuhan halaman.
+
+### Sistem Cache
+
+Buat strategi cache untuk:
+- Statistik dashboard.
+- Data pelatihan aktif.
+- Lowongan aktif.
+- Pengaturan website.
+- Informasi publik.
+- Data referensi.
+
+Cache harus memiliki mekanisme invalidasi ketika data berubah agar tidak menampilkan informasi kedaluwarsa.
+
+Jangan menyimpan data pribadi, password, token autentikasi, atau dokumen sensitif dalam cache publik.
+
+## F. TABEL DATA PROFESIONAL
+
+Semua tabel harus memiliki:
+
+- Search.
+- Filter.
+- Sorting.
+- Pagination.
+- Informasi jumlah data.
+- Pemilihan jumlah baris.
+- Tombol detail.
+- Tombol edit.
+- Tombol hapus sesuai hak akses.
+- Export data jika relevan.
+
+Untuk HP, gunakan tampilan tabel responsif atau kartu data agar tidak harus melakukan scroll horizontal berlebihan.
+
+## G. FORMULIR YANG MUDAH DIGUNAKAN
+
+Perbaiki seluruh formulir pendaftaran dan pengelolaan data.
+
+Terapkan:
+
+- Pembagian formulir berdasarkan kelompok informasi.
+- Formulir bertahap untuk pendaftaran yang panjang.
+- Indikator progres pengisian.
+- Validasi langsung.
+- Pesan kesalahan yang jelas.
+- Penanda kolom wajib.
+- Auto-format nomor HP dan tanggal.
+- Pencegahan pengiriman formulir berulang.
+- Penyimpanan sementara jika memungkinkan.
+- Konfirmasi sebelum menyimpan.
+- Ringkasan data sebelum submit.
+
+Pastikan formulir tetap mudah digunakan pada layar HP.
+
+## H. PUSAT NOTIFIKASI
+
+Buat sistem notifikasi terpadu.
+
+Notifikasi harus mencakup:
+
+- Pendaftaran berhasil.
+- Pendaftaran pelatihan.
+- Perubahan status seleksi.
+- Lowongan baru.
+- Jadwal pelatihan.
+- Pengumuman.
+- Sertifikat tersedia.
+- Perubahan status penempatan kerja.
+
+Tambahkan:
+- Ikon lonceng.
+- Badge jumlah notifikasi belum dibaca.
+- Daftar notifikasi.
+- Penanda sudah dibaca.
+- Tombol tandai semua sudah dibaca.
+- Riwayat notifikasi.
+
+## I. PENGALAMAN PENGGUNA MOBILE
+
+Aplikasi harus benar-benar mobile-first.
+
+Pastikan:
+
+- Tidak ada elemen terpotong.
+- Tidak ada teks bertumpuk.
+- Tombol mudah disentuh.
+- Formulir nyaman diisi.
+- Sidebar berubah menjadi drawer.
+- Kartu menyesuaikan lebar layar.
+- Tabel memiliki tampilan alternatif untuk HP.
+- Modal sesuai ukuran layar.
+- Navigasi mudah dijangkau.
+- Gambar tidak merusak tata letak.
+
+## J. FITUR PENCARIAN TERPADU
+
+Tambahkan global search pada dashboard admin.
+
+Administrator dapat mencari:
+- Nama peserta.
+- Nomor HP.
+- Alumni.
+- Pelatihan.
+- Lowongan.
+- Perusahaan.
+- Nomor sertifikat.
+
+Hasil pencarian harus dibatasi berdasarkan hak akses pengguna.
+
+Jangan menampilkan NIK, password, dokumen pribadi, atau informasi sensitif dalam hasil pencarian umum.
+
+## K. KEAMANAN DAN KEANDALAN
+
+Pastikan seluruh peningkatan UI/UX tidak mengurangi keamanan.
+
+Terapkan:
+
+- Validasi frontend dan backend.
+- Pemeriksaan hak akses di backend.
+- Pencegahan XSS.
+- Pencegahan manipulasi parameter.
+- Proteksi data pribadi.
+- Pengelolaan sesi yang aman.
+- Pembatasan akses dokumen.
+- Audit log.
+- Penanganan error.
+- Pencegahan double submit.
+- Validasi file upload.
+- Pembatasan ukuran file.
+
+## L. SISTEM PENANGANAN LOADING
+
+Buat pengalaman loading yang profesional.
+
+Ketika pengguna membuka halaman:
+- Tampilkan skeleton loading.
+- Jangan menampilkan layar putih kosong.
+- Jangan memblokir seluruh aplikasi jika hanya satu komponen yang sedang mengambil data.
+
+Ketika pengguna menyimpan data:
+- Tampilkan indikator proses.
+- Nonaktifkan tombol submit sementara.
+- Berikan notifikasi hasil.
+- Perbarui data tanpa reload halaman penuh.
+
+Ketika terjadi kesalahan:
+- Tampilkan pesan yang mudah dipahami.
+- Berikan tombol coba lagi jika memungkinkan.
+- Catat detail teknis pada log yang aman.
+
+## M. STANDAR KODE DAN INTEGRASI
+
+1. Pertahankan arsitektur Google Apps Script.
+2. Pertahankan Google Spreadsheet sebagai database.
+3. Pertahankan Google Drive sebagai penyimpanan dokumen.
+4. Jangan mengubah nama fungsi yang sudah digunakan tanpa memperbarui seluruh pemanggilnya.
+5. Jangan menghapus fitur lama.
+6. Hindari duplikasi fungsi.
+7. Hindari konflik nama variabel.
+8. Gunakan komponen frontend yang dapat digunakan kembali.
+9. Pisahkan logika bisnis, tampilan, dan pengelolaan data.
+10. Pastikan seluruh file saling terintegrasi.
+11. Jangan menggunakan data dummy sebagai pengganti database.
+12. Jangan membuat fungsi kosong.
+13. Jangan mengklaim fungsi berhasil jika belum diuji.
+
+## N. PENGUJIAN KINERJA
+
+Lakukan pengujian:
+
+- Kecepatan membuka beranda.
+- Kecepatan login.
+- Kecepatan membuka dashboard.
+- Kecepatan pencarian.
+- Kecepatan membuka tabel.
+- Kecepatan menyimpan formulir.
+- Kecepatan upload gambar.
+- Kecepatan membuka modul pelatihan.
+- Kecepatan membuka modul lowongan.
+- Responsivitas pada HP.
+
+Target pengembangan:
+- Tampilan awal terasa responsif.
+- Tidak ada pemuatan data besar yang tidak diperlukan.
+- Navigasi antarmodul tidak memerlukan reload penuh.
+- Pencarian tidak memanggil backend untuk setiap ketikan.
+- Tabel tetap responsif ketika data bertambah.
+
+Ukur performa aktual dan laporkan hasil pengujian. Jangan mengarang angka kecepatan.
+
+## O. HASIL AKHIR YANG DIHARAPKAN
+
+Saya menginginkan Ganesha Career Center menjadi aplikasi web profesional dengan karakteristik:
+
+1. Modern seperti aplikasi SaaS premium.
+2. Cepat seperti aplikasi web yang telah dioptimalkan.
+3. Mudah digunakan oleh pengguna awam.
+4. Responsif pada semua perangkat.
+5. Interaktif pada seluruh menu.
+6. Dashboard informatif.
+7. Navigasi sederhana.
+8. Loading tidak mengganggu.
+9. Data aman.
+10. Mudah dikembangkan di masa depan.
+
+## P. CARA PELAKSANAAN
+
+Sebelum mengubah kode:
+
+1. Periksa seluruh file proyek yang sudah tersedia.
+2. Petakan hubungan antarfile.
+3. Identifikasi fungsi yang sudah berjalan.
+4. Identifikasi masalah performa.
+5. Identifikasi tampilan yang perlu diperbaiki.
+6. Identifikasi fungsi yang belum terhubung.
+
+Kemudian lakukan penyempurnaan secara bertahap.
+
+Setiap perubahan harus:
+- Menyebutkan nama file.
+- Menjelaskan bagian yang diperbaiki.
+- Memberikan kode lengkap untuk file yang diubah.
+- Mempertahankan kompatibilitas dengan file lainnya.
+- Tidak menghilangkan fitur yang sudah tersedia.
+
+Jika kode terlalu panjang, kerjakan satu file atau satu modul setiap tahap. Tunggu perintah LANJUTKAN sebelum melanjutkan.
+
+**PERINTAH FINAL: SEMPURNAKAN GANESHA CAREER CENTER MENJADI APLIKASI WEB PROFESIONAL, MODERN, SANGAT INTERAKTIF, MUDAH DIGUNAKAN, RESPONSIF, RINGAN, DAN CEPAT DIAKSES TANPA MERUSAK FITUR YANG SUDAH DIBANGUN.**
+Rekomendasi saya: ada 5 hal yang harus menjadi prioritas GCC
+1. Dashboard premium
+
+Tampilan statistik, grafik, aktivitas, dan informasi penting dalam satu layar.
+2. Mobile-first
+
+Pengguna alumni dapat mendaftar, mencari pelatihan, dan melamar pekerjaan dengan mudah melalui HP.
+3. Loading cepat
+
+Menggunakan cache, lazy loading, pagination, dan pengambilan data sesuai kebutuhan.
+4. Notifikasi real-time atau mendekati real-time
+
+Peserta mendapatkan informasi perubahan status pelatihan, lamaran, dan sertifikat.
+5. Pengelolaan data praktis
+
+Pencarian, filter, sortir, edit, dan ekspor tanpa harus membuka banyak halaman.
+Satu saran teknis yang sangat penting
+Karena GCC menggunakan Google Apps Script dan Google Spreadsheet, jangan hanya berfokus pada mempercantik tampilan.
+
+Ada batasan performa Apps Script, terutama ketika jumlah alumni, peserta, dokumen, dan riwayat lamaran semakin banyak.
+
+Saya menyarankan pendekatan berikut:
+- Spreadsheet tetap menjadi database utama.
+- Google Drive tetap menjadi penyimpanan dokumen.
+- CacheService digunakan untuk data yang sering diakses.
+- Data tabel diambil secara bertahap.
+- Frontend diperbarui tanpa reload penuh.
+- Statistik dashboard menggunakan hasil agregasi yang di-cache dan diperbarui ketika data berubah.
+Dengan demikian, aplikasi tidak perlu mengambil ribuan baris data setiap kali pengguna membuka dashboard.
+
+Saran saya: gunakan prompt tambahan di atas setelah menyelesaikan struktur dan fungsi utama GCC. Jangan langsung mengganti seluruh kode yang sudah dibuat. Lakukan audit terlebih dahulu, lalu optimalkan per file agar tidak muncul kerusakan fungsi atau konflik antarmodul.

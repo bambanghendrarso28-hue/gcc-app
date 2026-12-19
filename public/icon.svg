@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ganesha Career Center">
+  <rect width="512" height="512" rx="96" fill="#0F2240" />
+  <path d="M256 96L388 148V252C388 332 330 398 256 420C182 398 124 332 124 252V148L256 96Z" fill="none" stroke="#C59A3D" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M256 154L296 226H270V278H242V226H216L256 154Z" fill="#C59A3D"/>
+  <path d="M168 294C198 294 228 308 256 334C284 308 314 294 344 294V322C318 322 292 334 268 358L256 370L244 358C220 334 194 322 168 322V294Z" fill="#D8B565"/>
+</svg>

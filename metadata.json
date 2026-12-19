@@ -1,0 +1,8 @@
+{
+  "name": "Remix Ganesha Career Center",
+  "description": "Ekosistem layanan karier terpadu BKK SMA Negeri 1 Subah: profil karier, CV Builder PDF, portofolio alumni, rekrutmen mitra, sertifikat QR publik, konsultasi karier, simulasi wawancara AI, dan tata kelola BKK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

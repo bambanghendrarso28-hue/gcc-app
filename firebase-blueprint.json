@@ -1,0 +1,656 @@
+{
+  "entities": {
+    "TestDoc": {
+      "title": "TestDoc",
+      "description": "Public read-only connectivity sentinel document for startup health check.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" }
+      }
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator membership document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["super_admin", "admin_bkk", "konselor"] },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public branding, custom GCC logo data URL (<= 650KB), and dashboard copy.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "brandShortName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "logoDataUrl": { "type": "string", "maxLength": 650000 },
+        "heroEyebrow": { "type": "string", "maxLength": 100 },
+        "heroTitle": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "heroDescription": { "type": "string", "minLength": 1, "maxLength": 420 },
+        "heroImageCaptionTitle": { "type": "string", "maxLength": 60 },
+        "heroImageCaption": { "type": "string", "maxLength": 200 },
+        "dashboardTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dashboardDescription": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "participantDashboardDescription": { "type": "string", "maxLength": 280 },
+        "footerTagline": { "type": "string", "maxLength": 120 },
+        "updatedBy": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "brandShortName", "logoDataUrl", "heroTitle", "heroDescription", "dashboardTitle", "dashboardDescription", "updatedAt"]
+    },
+    "PublicStats": {
+      "title": "PublicStats",
+      "description": "Non-PII aggregate KPI snapshot displayed on the public portal.",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "integer" },
+        "companies": { "type": "integer" },
+        "openJobs": { "type": "integer" },
+        "certificates": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "companies", "openJobs", "certificates", "updatedAt"]
+    },
+    "RolePermission": {
+      "title": "RolePermission",
+      "description": "Module permission matrix per application role.",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["super_admin", "admin_bkk", "konselor", "perusahaan", "peserta"] },
+        "matrix": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "matrix", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account record storing identity and role (PII isolated).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "username": { "type": "string", "maxLength": 60 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin_bkk", "konselor", "perusahaan", "peserta"] },
+        "hrRole": { "type": "string", "enum": ["hrd_manager", "hrd_recruitment", "hrd_admin"] },
+        "phone": { "type": "string", "maxLength": 30 },
+        "companyId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "email", "fullName", "role", "status", "createdAt", "updatedAt"]
+    },
+    "CareerProfile": {
+      "title": "CareerProfile",
+      "description": "Participant career profile (PII protected; raw files stored in documents subcollection).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "nisn": { "type": "string", "maxLength": 30 },
+        "graduationYear": { "type": "integer" },
+        "schoolOrigin": { "type": "string", "maxLength": 140 },
+        "major": { "type": "string", "maxLength": 120 },
+        "employmentStatus": { "type": "string", "enum": ["Mencari Kerja", "Bekerja", "Wirausaha", "Kuliah", "Pelatihan"] },
+        "currentCompany": { "type": "string", "maxLength": 140 },
+        "currentPosition": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "headline": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "skills": { "type": "array" },
+        "preferredCategories": { "type": "array" },
+        "education": { "type": "array" },
+        "experience": { "type": "array" },
+        "languages": { "type": "array" },
+        "photoDataUrl": { "type": "string", "maxLength": 200000 },
+        "docsMeta": { "type": "object" },
+        "requiredDocsComplete": { "type": "boolean" },
+        "consentShareWithCompany": { "type": "boolean" },
+        "completionScore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "fullName", "employmentStatus", "consentShareWithCompany", "completionScore", "requiredDocsComplete", "createdAt", "updatedAt"]
+    },
+    "ParticipantDocument": {
+      "title": "ParticipantDocument",
+      "description": "Single uploaded participant verification document (split subcollection for 1MB safety).",
+      "type": "object",
+      "properties": {
+        "docKey": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["ijazah", "ktp", "fotoMerah", "bpjsKesehatan", "bpjsKetenagakerjaan", "npwp", "trainingCertificate"] },
+        "name": { "type": "string", "maxLength": 140 },
+        "jp": { "type": "string", "maxLength": 40 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mimeType": { "type": "string", "enum": ["image/png", "image/jpeg", "image/webp", "application/pdf"] },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 700000 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docKey", "userId", "kind", "fileName", "mimeType", "dataUrl", "uploadedAt"]
+    },
+    "PortfolioItem": {
+      "title": "PortfolioItem",
+      "description": "Participant digital portfolio entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 80 },
+        "year": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "skillsUsed": { "type": "array" },
+        "projectUrl": { "type": "string", "maxLength": 300 },
+        "imageDataUrl": { "type": "string", "maxLength": 350000 },
+        "featured": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "partner_only", "private"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "ownerName", "title", "category", "year", "visibility", "featured", "createdAt", "updatedAt"]
+    },
+    "CompanyPartner": {
+      "title": "CompanyPartner",
+      "description": "Registered partner company profile.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "industry": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 300 },
+        "website": { "type": "string", "maxLength": 240 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "picPosition": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "verified", "suspended"] },
+        "partnershipStatus": { "type": "string", "enum": ["Aktif", "Dalam Pengajuan", "Perpanjangan", "Berakhir", "Nonaktif"] },
+        "partnershipYear": { "type": "integer" },
+        "requiredCompetencies": { "type": "array" },
+        "logoDataUrl": { "type": "string", "maxLength": 250000 },
+        "bannerDataUrl": { "type": "string", "maxLength": 350000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "status", "partnershipYear", "createdAt", "updatedAt"]
+    },
+    "CompanySubRecord": {
+      "title": "CompanySubRecord",
+      "description": "Scoped company subcollection record (contacts, legality, partnerships, placements, programs, favorites, messages, team).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "companyId", "createdAt", "updatedAt"]
+    },
+    "TrainingProgram": {
+      "title": "TrainingProgram",
+      "description": "Training catalog item with zero PII (enrollments live in subcollection).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 100 },
+        "organizer": { "type": "string", "maxLength": 140 },
+        "mode": { "type": "string", "enum": ["Luring", "Daring", "Hybrid"] },
+        "location": { "type": "string", "maxLength": 160 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "quota": { "type": "integer" },
+        "enrolledCount": { "type": "integer" },
+        "competencies": { "type": "array" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["draft", "open", "ongoing", "completed"] },
+        "imageDataUrl": { "type": "string", "maxLength": 350000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "mode", "quota", "enrolledCount", "status", "createdAt", "updatedAt"]
+    },
+    "TrainingEnrollment": {
+      "title": "TrainingEnrollment",
+      "description": "Participant enrollment record inside a training program.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "trainingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantName": { "type": "string", "maxLength": 120 },
+        "enrolledAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "trainingId", "enrolledAt"]
+    },
+    "JobVacancy": {
+      "title": "JobVacancy",
+      "description": "Job listing posted by BKK admin or verified partner company.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 140 },
+        "employmentType": { "type": "string", "enum": ["Penuh Waktu", "Magang", "Kontrak", "Freelance"] },
+        "salaryRange": { "type": "string", "maxLength": 100 },
+        "facilities": { "type": "string", "maxLength": 300 },
+        "minEducation": { "type": "string", "maxLength": 100 },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "quota": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 2500 },
+        "requirements": { "type": "array" },
+        "requiredCompetencies": { "type": "array" },
+        "schoolTargets": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "open", "closed", "archived"] },
+        "imageDataUrl": { "type": "string", "maxLength": 350000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "companyId", "ownerId", "companyName", "title", "employmentType", "quota", "status", "createdAt", "updatedAt"]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "Candidate job application scoped to candidate, company owner, and admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 180 },
+        "companyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyOwnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicantName": { "type": "string", "maxLength": 120 },
+        "applicantMajor": { "type": "string", "maxLength": 120 },
+        "applicantYear": { "type": "integer" },
+        "stage": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "consentGranted": { "type": "boolean" },
+        "matchScore": { "type": "integer" },
+        "history": { "type": "array" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "jobId", "companyId", "companyOwnerId", "userId", "applicantName", "stage", "consentGranted", "matchScore", "submittedAt", "updatedAt"]
+    },
+    "InterviewInvitation": {
+      "title": "InterviewInvitation",
+      "description": "Interview or competency test schedule between company and candidate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicationId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "jobTitle": { "type": "string", "maxLength": 180 },
+        "companyId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyOwnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "candidateName": { "type": "string", "maxLength": 120 },
+        "scheduleType": { "type": "string", "enum": ["Tes Kompetensi", "Wawancara"] },
+        "scheduledDate": { "type": "string", "maxLength": 40 },
+        "scheduledTime": { "type": "string", "maxLength": 20 },
+        "mode": { "type": "string", "enum": ["Tatap Muka", "Daring (Video)", "Telepon"] },
+        "locationOrLink": { "type": "string", "maxLength": 300 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "rsvpStatus": { "type": "string", "enum": ["Menunggu", "Diterima", "Reschedule", "Ditolak"] },
+        "candidateNote": { "type": "string", "maxLength": 500 },
+        "resultNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "applicationId", "jobId", "companyId", "companyOwnerId", "userId", "candidateName", "scheduledDate", "scheduledTime", "mode", "rsvpStatus", "createdAt", "updatedAt"]
+    },
+    "CareerJourneyEvent": {
+      "title": "CareerJourneyEvent",
+      "description": "Personal career timeline milestone event.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "maxLength": 60 },
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "relatedId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "date", "type", "title", "createdAt"]
+    },
+    "DigitalCertificate": {
+      "title": "DigitalCertificate",
+      "description": "Issued digital certificate record owned by holder and managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "certNumber": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "holderName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Pelatihan", "Kompetensi", "Magang", "Penghargaan"] },
+        "issuer": { "type": "string", "maxLength": 140 },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "competencies": { "type": "array" },
+        "status": { "type": "string", "enum": ["valid", "revoked"] },
+        "verificationHash": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "certNumber", "userId", "holderName", "title", "category", "issuer", "issueDate", "status", "verificationHash", "createdAt", "updatedAt"]
+    },
+    "PublicCertificate": {
+      "title": "PublicCertificate",
+      "description": "Zero-PII public lookup document keyed by exact certNumber (no list allowed).",
+      "type": "object",
+      "properties": {
+        "certNumber": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "holderName": { "type": "string", "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Pelatihan", "Kompetensi", "Magang", "Penghargaan"] },
+        "issuer": { "type": "string", "maxLength": 140 },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["valid", "revoked"] },
+        "verificationHash": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["certNumber", "holderName", "title", "category", "issuer", "issueDate", "status", "verificationHash", "updatedAt"]
+    },
+    "ApprovalRequest": {
+      "title": "ApprovalRequest",
+      "description": "Administrative approval queue item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "entityType": { "type": "string", "enum": ["company", "job", "certificate", "user", "consultation", "program", "partnership"] },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "requestedById": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requestedByName": { "type": "string", "maxLength": 120 },
+        "summary": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewerNote": { "type": "string", "maxLength": 500 },
+        "reviewedBy": { "type": "string", "maxLength": 120 },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "entityType", "entityId", "title", "requestedById", "requestedByName", "status", "createdAt", "updatedAt"]
+    },
+    "ReminderItem": {
+      "title": "ReminderItem",
+      "description": "BKK operational reminder targeted by role.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "targetRole": { "type": "string", "enum": ["all", "super_admin", "admin_bkk", "konselor", "perusahaan", "peserta"] },
+        "priority": { "type": "string", "enum": ["Tinggi", "Sedang", "Rendah"] },
+        "status": { "type": "string", "enum": ["active", "sent", "done"] },
+        "message": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "dueDate", "targetRole", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "ScheduledReport": {
+      "title": "ScheduledReport",
+      "description": "Admin-only scheduled report configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "reportType": { "type": "string", "maxLength": 80 },
+        "cadence": { "type": "string", "enum": ["Mingguan", "Bulanan", "Triwulanan"] },
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "format": { "type": "string", "enum": ["CSV", "JSON"] },
+        "lastRunAt": { "type": "string", "format": "date-time" },
+        "nextRunDate": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "reportType", "cadence", "recipientEmail", "format", "nextRunDate", "active", "createdAt", "updatedAt"]
+    },
+    "ConsultationSession": {
+      "title": "ConsultationSession",
+      "description": "Career counseling session request between participant and BKK counselor.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantName": { "type": "string", "maxLength": 120 },
+        "topic": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 60 },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "preferredTime": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "counselorNote": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["Menunggu", "Dijadwalkan", "Selesai", "Dibatalkan"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "participantName", "topic", "category", "preferredDate", "preferredTime", "status", "createdAt", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Public help FAQ item managed by admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "maxLength": 80 },
+        "question": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "answer": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "order": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "question", "answer", "order", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Targeted notification item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 40 },
+        "isRead": { "type": "boolean" },
+        "linkModule": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "category", "isRead", "createdAt"]
+    },
+    "AuditLogItem": {
+      "title": "AuditLogItem",
+      "description": "Immutable append-only audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "detail": { "type": "string", "maxLength": 600 },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "actorId", "actorName", "actorRole", "action", "entityType", "entityId", "detail", "timestamp"]
+    },
+    "BackupMetadata": {
+      "title": "BackupMetadata",
+      "description": "Snapshot metadata record for admin export logs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "maxLength": 160 },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "recordCount": { "type": "integer" },
+        "sizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "createdBy", "recordCount", "sizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/test/connection": {
+      "schema": { "$ref": "#/entities/TestDoc" },
+      "description": "Public read-only connectivity probe used during app startup."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted administrator directory granting RBAC elevation."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Portal branding, custom logo data URL, and dashboard text."
+    },
+    "/public_stats/{statId}": {
+      "schema": { "$ref": "#/entities/PublicStats" },
+      "description": "Zero-PII aggregate KPI stats for the public portal."
+    },
+    "/role_permissions/{roleId}": {
+      "schema": { "$ref": "#/entities/RolePermission" },
+      "description": "Configurable permission matrix per role."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User accounts (PII isolated to owner and admins)."
+    },
+    "/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/CareerProfile" },
+      "description": "Career profiles for participants/alumni."
+    },
+    "/profiles/{profileId}/documents/{docKey}": {
+      "schema": { "$ref": "#/entities/ParticipantDocument" },
+      "description": "Split subcollection for uploaded participant verification files."
+    },
+    "/portfolios/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioItem" },
+      "description": "Digital portfolio entries."
+    },
+    "/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/CompanyPartner" },
+      "description": "Partner companies directory."
+    },
+    "/companies/{companyId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company HR contact persons."
+    },
+    "/companies/{companyId}/legality/{docId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company legality documents."
+    },
+    "/companies/{companyId}/partnerships/{partnershipId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company MoU and partnership records."
+    },
+    "/companies/{companyId}/placements/{placementId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Alumni job placement confirmations."
+    },
+    "/companies/{companyId}/programs/{programId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company competency and internship program proposals."
+    },
+    "/companies/{companyId}/favorites/{candidateUserId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company saved talent pool candidates."
+    },
+    "/companies/{companyId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company-BKK communication thread messages."
+    },
+    "/companies/{companyId}/team/{memberUid}": {
+      "schema": { "$ref": "#/entities/CompanySubRecord" },
+      "description": "Company HR team members."
+    },
+    "/trainings/{trainingId}": {
+      "schema": { "$ref": "#/entities/TrainingProgram" },
+      "description": "Training catalog (zero PII; enrollments stored in subcollection)."
+    },
+    "/trainings/{trainingId}/enrollments/{userId}": {
+      "schema": { "$ref": "#/entities/TrainingEnrollment" },
+      "description": "Per-user training enrollment records."
+    },
+    "/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobVacancy" },
+      "description": "Job vacancies."
+    },
+    "/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Job applications."
+    },
+    "/interviews/{interviewId}": {
+      "schema": { "$ref": "#/entities/InterviewInvitation" },
+      "description": "Interview and test invitations."
+    },
+    "/journey/{eventId}": {
+      "schema": { "$ref": "#/entities/CareerJourneyEvent" },
+      "description": "Career journey timeline events."
+    },
+    "/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/DigitalCertificate" },
+      "description": "Issued digital certificates."
+    },
+    "/public_certs/{certNumber}": {
+      "schema": { "$ref": "#/entities/PublicCertificate" },
+      "description": "Zero-PII public lookup records keyed strictly by certNumber."
+    },
+    "/approvals/{approvalId}": {
+      "schema": { "$ref": "#/entities/ApprovalRequest" },
+      "description": "BKK approval requests queue."
+    },
+    "/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderItem" },
+      "description": "Operational reminders."
+    },
+    "/scheduled_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ScheduledReport" },
+      "description": "Scheduled export configurations (admin only)."
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/ConsultationSession" },
+      "description": "Career counseling session requests."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Public help FAQs."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User and broadcast notifications."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLogItem" },
+      "description": "Append-only immutable audit trail."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupMetadata" },
+      "description": "Admin snapshot metadata history."
+    }
+  }
+}
