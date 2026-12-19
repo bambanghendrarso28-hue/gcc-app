@@ -523,7 +523,7 @@ export const DashboardModule: React.FC<{
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3">
         <select value={year} onChange={(e) => setYear(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#0F2240] bg-white">
           <option value="all">Semua Tahun</option>
-          {summary.filterOptions.years.map((y) => <option key={y} value={String(y)}>{y}</option>)}
+          {(summary.filterOptions?.years || []).map((y) => <option key={y} value={String(y)}>{y}</option>)}
         </select>
         <select value={month} onChange={(e) => setMonth(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#0F2240] bg-white">
           <option value="all">Semua Bulan</option>
@@ -533,15 +533,15 @@ export const DashboardModule: React.FC<{
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#0F2240] bg-white">
           <option value="all">Semua Status Alumni</option>
-          {summary.filterOptions.statuses.map((s) => <option key={s} value={s}>{s}</option>)}
+          {(summary.filterOptions?.statuses || []).map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
         <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#0F2240] bg-white">
           <option value="all">Semua Kategori</option>
-          {summary.filterOptions.categories.map((c) => <option key={c} value={c}>{c}</option>)}
+          {(summary.filterOptions?.categories || []).map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
         <select value={school} onChange={(e) => setSchool(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs text-[#0F2240] bg-white">
           <option value="all">Semua Asal Sekolah</option>
-          {summary.filterOptions.schools.map((sc) => <option key={sc} value={sc}>{sc}</option>)}
+          {(summary.filterOptions?.schools || []).map((sc) => <option key={sc} value={sc}>{sc}</option>)}
         </select>
       </div>
 
@@ -642,13 +642,13 @@ export const DashboardModule: React.FC<{
               <CalendarDays className="h-4 w-4 text-[#9E771E]" />
               <span>Kalender Kegiatan Terdekat</span>
             </h3>
-            <span className="text-[11px] text-slate-400 tabular-nums">{summary.calendarEvents.length} agenda</span>
+            <span className="text-[11px] text-slate-400 tabular-nums">{(summary.calendarEvents || []).length} agenda</span>
           </div>
           <div className="divide-y divide-slate-100 flex-1 overflow-y-auto max-h-56 mt-1">
-            {summary.calendarEvents.length === 0 ? (
+            {(summary.calendarEvents || []).length === 0 ? (
               <p className="py-8 text-center text-xs text-slate-400">Belum ada jadwal kegiatan.</p>
             ) : (
-              summary.calendarEvents.map((ev) => (
+              (summary.calendarEvents || []).map((ev) => (
                 <button
                   key={`${ev.type}-${ev.id}`}
                   type="button"

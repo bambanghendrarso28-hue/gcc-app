@@ -652,8 +652,32 @@ export async function dispatchFirestoreRequest(
     const user = requireCurrentUser();
     try {
       const snap = await getDoc(doc(db, 'profiles', user.id));
-      const profile = snap.exists() ? mapProfileDoc(snap.id, snap.data()) : null;
-      return { handled: true, data: { profile } };
+      const profile: CareerProfile = snap.exists()
+        ? mapProfileDoc(snap.id, snap.data())
+        : mapProfileDoc(user.id, {
+            id: user.id,
+            userId: user.id,
+            fullName: user.fullName,
+            email: user.email,
+            phone: user.phone || '',
+            graduationYear: new Date().getFullYear(),
+            schoolOrigin: 'SMA Negeri 1 Subah',
+            major: '',
+            employmentStatus: 'Mencari Kerja',
+            location: 'Batang',
+            headline: '',
+            summary: '',
+            skills: [],
+            preferredCategories: [],
+            education: [],
+            experience: [],
+            languages: [],
+            docsMeta: computeDocsMeta({ trainingCertificates: [] }),
+            requiredDocsComplete: false,
+            consentShareWithCompany: false,
+            completionScore: 20,
+          });
+      return { handled: true, data: profile };
     } catch (err) {
       handleFirestoreError(err, OperationType.GET, `profiles/${user.id}`);
     }
@@ -716,7 +740,7 @@ export async function dispatchFirestoreRequest(
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, `profiles/${user.id}`);
     }
-    return { handled: true, data: { profile: mapProfileDoc(user.id, nextPayload) } };
+    return { handled: true, data: mapProfileDoc(user.id, nextPayload) };
   }
 
   if (pathname === '/api/profiles/me/documents' && method === 'GET') {
@@ -1363,26 +1387,47 @@ export async function dispatchFirestoreRequest(
   if (pathname === '/api/admin/health' && method === 'GET') {
     const user = requireCurrentUser();
     if (!isAdminRole(user.role)) throw new Error('Akses hanya untuk administrator.');
+    const [pSnap, jSnap, tSnap, cSnap, certSnap] = await Promise.all([
+      getDocs(query(collection(db, 'profiles'), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'jobs'), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'trainings'), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'companies'), limit(100))).catch(() => null),
+      getDocs(query(collection(db, 'certificates'), limit(100))).catch(() => null),
+    ]);
     return {
       handled: true,
       data: {
         status: 'healthy',
-        database: 'Firebase Firestore (Spark / Enterprise Free Tier)',
+        database: 'Firebase Firestore (Spark)',
         projectId: FIREBASE_PROJECT_ID,
         databaseId: FIREBASE_DATABASE_ID,
+        cache: { hitRate: 100 },
+        dbSizeBytes: 0,
+        memoryMb: 0,
+        uptimeSeconds: 0,
+        requestsServed: 0,
+        activeSessions: 1,
+        geminiConfigured: true,
+        collections: {
+          profiles: pSnap?.size || 0,
+          jobs: jSnap?.size || 0,
+          trainings: tSnap?.size || 0,
+          companies: cSnap?.size || 0,
+          certificates: certSnap?.size || 0,
+        },
         checkedAt: new Date().toISOString(),
       },
     };
   }
 
   if (pathname === '/api/admin/permissions' && method === 'GET') {
-    return { handled: true, data: { permissions: currentMatrix } };
+    return { handled: true, data: { matrix: currentMatrix, permissions: currentMatrix } };
   }
 
   if (pathname === '/api/admin/permissions' && method === 'PUT') {
     const user = requireCurrentUser();
     if (user.role !== 'super_admin') throw new Error('Hanya Super Admin yang dapat mengubah matriks izin.');
-    const matrix = body.permissions || body;
+    const matrix = body.matrix || body.permissions || body;
     const batch = writeBatch(db);
     for (const roleKey of ['super_admin', 'admin_bkk', 'konselor', 'perusahaan', 'peserta'] as UserRole[]) {
       if (matrix[roleKey]) {
@@ -1399,7 +1444,7 @@ export async function dispatchFirestoreRequest(
     } catch (err) {
       handleFirestoreError(err, OperationType.WRITE, 'role_permissions');
     }
-    return { handled: true, data: { permissions: currentMatrix } };
+    return { handled: true, data: { matrix: currentMatrix, permissions: currentMatrix } };
   }
 
   if (pathname === '/api/dashboard/summary' && method === 'GET') {
@@ -1529,7 +1574,14 @@ export async function dispatchFirestoreRequest(
   }
 
   if (pathname.startsWith('/api/company-portal/')) {
-    return { handled: true, data: { items: [], stats: {} } };
+    return {
+      handled: true,
+      data: {
+        items: [],
+        stats: {},
+        filterOptions: { years: [], majors: [], locations: [] },
+      },
+    };
   }
 
   // Fallback for unhandled non-AI routes so UI never breaks unexpectedly

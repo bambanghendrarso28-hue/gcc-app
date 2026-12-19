@@ -50,12 +50,18 @@ export class FirebaseErrorBoundary extends React.Component<{ children: React.Rea
           </div>
           <div>
             <h1 className="font-display text-xl font-bold text-[#0F2240]">
-              {this.state.isQuota ? 'Kuota Harian Firestore Tercapai' : 'Akses Database Dibatasi'}
+              {this.state.isQuota
+                ? 'Kuota Harian Firestore Tercapai'
+                : this.state.operation
+                  ? 'Akses Database Dibatasi'
+                  : 'Terjadi Kendala Saat Menampilkan Halaman'}
             </h1>
             <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
               {this.state.isQuota
                 ? 'Kuota gratis harian Firestore Spark telah habis dan akan direset otomatis besok tengah malam waktu Pasifik. Anda dapat memantau detail kuota di konsol Firebase.'
-                : 'Permintaan ke Firestore tidak dapat diselesaikan karena izin akses atau kondisi jaringan.'}
+                : this.state.operation
+                  ? 'Permintaan ke Firestore tidak dapat diselesaikan karena izin akses atau kondisi jaringan.'
+                  : 'Aplikasi mengalami kendala teknis saat menampilkan data. Silakan muat ulang halaman.'}
             </p>
           </div>
           <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600 break-words">

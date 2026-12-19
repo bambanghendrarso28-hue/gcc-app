@@ -412,18 +412,18 @@ export const SystemHealthModule: React.FC = () => {
       />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Status Server</p><p className="mt-1 font-display text-xl font-bold text-emerald-700 capitalize">{health.status}</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Cache Hit Rate</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.cache.hitRate}%</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Ukuran Database</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{formatBytes(health.dbSizeBytes)}</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Memori Proses</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.memoryMb} MB</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Waktu Aktif</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.uptimeSeconds}s</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Permintaan Dilayani</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.requestsServed}</p></div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Sesi Aktif</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.activeSessions}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Cache Hit Rate</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.cache?.hitRate ?? 0}%</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Ukuran Database</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{formatBytes(health.dbSizeBytes || 0)}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Memori Proses</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.memoryMb ?? 0} MB</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Waktu Aktif</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.uptimeSeconds ?? 0}s</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Permintaan Dilayani</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.requestsServed ?? 0}</p></div>
+        <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Sesi Aktif</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240] tabular-nums">{health.activeSessions ?? 0}</p></div>
         <div className="rounded-xl border border-slate-200 bg-white p-4"><p className="text-xs text-slate-500">Layanan AI Gemini</p><p className="mt-1 font-display text-xl font-bold text-[#0F2240]">{health.geminiConfigured ? 'Terkonfigurasi' : 'Belum Aktif'}</p></div>
       </div>
       <div className="rounded-xl border border-slate-200 bg-white p-5">
         <h3 className="text-sm font-semibold text-[#0F2240] mb-3">Ringkasan Koleksi Database</h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          {Object.entries(health.collections).map(([k, v]) => (
+          {Object.entries(health.collections || {}).map(([k, v]) => (
             <div key={k} className="flex justify-between border-b border-slate-100 py-1.5"><span className="text-slate-500 capitalize">{k}</span><span className="font-mono font-semibold text-[#0F2240] tabular-nums">{String(v)}</span></div>
           ))}
         </div>

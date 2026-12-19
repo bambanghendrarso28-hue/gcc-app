@@ -354,7 +354,7 @@ export const CareerProfileModule: React.FC<{ user: SafeUser }> = ({ user }) => {
                       type="button"
                       onClick={() => {
                         if (!skillInput.trim()) return;
-                        patch({ skills: Array.from(new Set([...profile.skills, skillInput.trim()])) });
+                        patch({ skills: Array.from(new Set([...(profile.skills || []), skillInput.trim()])) });
                         setSkillInput('');
                       }}
                       className="rounded-lg bg-[#0F2240] px-4 py-2 text-xs font-semibold text-white"
@@ -363,11 +363,11 @@ export const CareerProfileModule: React.FC<{ user: SafeUser }> = ({ user }) => {
                     </button>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#0F2240]">
-                    {profile.skills.map((sk) => (
+                    {(profile.skills || []).map((sk) => (
                       <button
                         key={sk}
                         type="button"
-                        onClick={() => patch({ skills: profile.skills.filter((s) => s !== sk) })}
+                        onClick={() => patch({ skills: (profile.skills || []).filter((s) => s !== sk) })}
                         className="inline-flex items-center gap-1 border-b border-slate-300 pb-0.5 hover:text-rose-700 hover:border-rose-400"
                         title="Klik untuk menghapus"
                       >
@@ -387,19 +387,19 @@ export const CareerProfileModule: React.FC<{ user: SafeUser }> = ({ user }) => {
                     <span className="text-xs font-semibold text-[#0F2240]">Riwayat Pengalaman / Organisasi</span>
                     <button
                       type="button"
-                      onClick={() => patch({ experience: [...profile.experience, { title: '', company: '', period: '', description: '' }] })}
+                      onClick={() => patch({ experience: [...(profile.experience || []), { title: '', company: '', period: '', description: '' }] })}
                       className="text-xs font-medium text-[#9E771E] hover:underline"
                     >
                       + Tambah Pengalaman
                     </button>
                   </div>
                   <div className="space-y-3">
-                    {profile.experience.map((ex, i) => (
+                    {(profile.experience || []).map((ex, i) => (
                       <div key={i} className="grid grid-cols-1 sm:grid-cols-3 gap-2 border border-slate-200 rounded-lg p-3">
-                        <input value={ex.title} onChange={(e) => { const next = [...profile.experience]; next[i] = { ...ex, title: e.target.value }; patch({ experience: next }); }} placeholder="Posisi / Peran" className="rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
-                        <input value={ex.company} onChange={(e) => { const next = [...profile.experience]; next[i] = { ...ex, company: e.target.value }; patch({ experience: next }); }} placeholder="Instansi / Perusahaan" className="rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
-                        <input value={ex.period} onChange={(e) => { const next = [...profile.experience]; next[i] = { ...ex, period: e.target.value }; patch({ experience: next }); }} placeholder="2024–2025" className="rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
-                        <textarea value={ex.description} onChange={(e) => { const next = [...profile.experience]; next[i] = { ...ex, description: e.target.value }; patch({ experience: next }); }} placeholder="Uraian singkat pencapaian..." rows={2} className="sm:col-span-3 rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
+                        <input value={ex.title} onChange={(e) => { const next = [...(profile.experience || [])]; next[i] = { ...ex, title: e.target.value }; patch({ experience: next }); }} placeholder="Posisi / Peran" className="rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
+                        <input value={ex.company} onChange={(e) => { const next = [...(profile.experience || [])]; next[i] = { ...ex, company: e.target.value }; patch({ experience: next }); }} placeholder="Instansi / Perusahaan" className="rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
+                        <input value={ex.period} onChange={(e) => { const next = [...(profile.experience || [])]; next[i] = { ...ex, period: e.target.value }; patch({ experience: next }); }} placeholder="2024–2025" className="rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
+                        <textarea value={ex.description} onChange={(e) => { const next = [...(profile.experience || [])]; next[i] = { ...ex, description: e.target.value }; patch({ experience: next }); }} placeholder="Uraian singkat pencapaian..." rows={2} className="sm:col-span-3 rounded border border-slate-200 px-2.5 py-1.5 text-xs" />
                       </div>
                     ))}
                   </div>
@@ -607,7 +607,7 @@ export const CvBuilderModule: React.FC = () => {
     }
 
     addSection('Keahlian & Kompetensi');
-    const skillText = profile.skills.length ? profile.skills.join('  •  ') : 'Belum ditambahkan pada Profil Karier.';
+    const skillText = (profile.skills || []).length ? (profile.skills || []).join('  •  ') : 'Belum ditambahkan pada Profil Karier.';
     const skLines = doc.splitTextToSize(skillText, width);
     doc.text(skLines, left, y);
 
@@ -668,7 +668,7 @@ export const CvBuilderModule: React.FC = () => {
           <div>
             <h3 className="text-xs font-bold tracking-wider uppercase text-[#0F2240] border-b border-slate-200 pb-1.5">Pendidikan</h3>
             <div className="mt-2.5 space-y-2">
-              {profile.education.map((ed, idx) => (
+              {(profile.education || []).map((ed, idx) => (
                 <div key={idx} className="flex justify-between gap-4">
                   <span className="font-semibold text-[#0F2240]">{ed.school} — <span className="font-normal text-slate-600">{ed.degree}</span></span>
                   <span className="text-xs font-mono text-slate-500 shrink-0">{ed.year}</span>
@@ -676,11 +676,11 @@ export const CvBuilderModule: React.FC = () => {
               ))}
             </div>
           </div>
-          {profile.experience.length > 0 && (
+          {(profile.experience || []).length > 0 && (
             <div>
               <h3 className="text-xs font-bold tracking-wider uppercase text-[#0F2240] border-b border-slate-200 pb-1.5">Pengalaman & Organisasi</h3>
               <div className="mt-2.5 space-y-3">
-                {profile.experience.map((ex, idx) => (
+                {(profile.experience || []).map((ex, idx) => (
                   <div key={idx}>
                     <div className="flex justify-between gap-4">
                       <span className="font-semibold text-[#0F2240]">{ex.title} · {ex.company}</span>
@@ -694,7 +694,7 @@ export const CvBuilderModule: React.FC = () => {
           )}
           <div>
             <h3 className="text-xs font-bold tracking-wider uppercase text-[#0F2240] border-b border-slate-200 pb-1.5">Keahlian & Kompetensi</h3>
-            <p className="mt-2.5 text-slate-700">{profile.skills.length ? profile.skills.join(' · ') : 'Belum ditambahkan.'}</p>
+            <p className="mt-2.5 text-slate-700">{(profile.skills || []).length ? (profile.skills || []).join(' · ') : 'Belum ditambahkan.'}</p>
           </div>
         </div>
       </div>
